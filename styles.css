@@ -1,0 +1,235 @@
+/*
+ * Figment Labs corporate site — single page, monochrome, low-key.
+ * Visually distinct from Gumdrop's playful pink/cyan/aurora landing
+ * so the parent reads as a company, not a sibling product.
+ */
+
+:root {
+  --bg: #0E1116;
+  --bg-alt: #161A20;
+  --text: #F2F4F7;
+  --text-muted: #A0A6B0;
+  --text-dim: #6E7480;
+  --border: #2A2F37;
+  --accent: #94B49F; /* sage — distinct from Gumdrop's cyan */
+  --accent-soft: rgba(148, 180, 159, 0.15);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --max-width: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 64px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ─── brand mark ─── */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.brand__mark {
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.brand__name {
+  font-size: 17px;
+}
+
+/* ─── hero ─── */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.hero__title {
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.hero__sub {
+  font-size: clamp(15px, 1.6vw, 17px);
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0;
+}
+
+/* ─── section labels ─── */
+
+.section__label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 18px;
+}
+
+/* ─── work card ─── */
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.work-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.work-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.work-card__title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.work-card__chip {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+}
+
+.work-card__copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.work-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* ─── contact ─── */
+
+.contact__copy {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 480px;
+}
+
+.contact__email {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 4px;
+  align-self: flex-start;
+  display: inline-block;
+}
+
+/* ─── footer ─── */
+
+.footer {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.footer__row {
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footer__row--muted {
+  color: var(--text-dim);
+}
+
+.footer__row--muted a {
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.footer__row--muted a:hover {
+  border-bottom-color: var(--text-dim);
+}
+
+.footer__sep {
+  color: var(--text-dim);
+}
+
+/* ─── light mode auto-flip (optional, keeps site usable for system-light users) ─── */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F8F9FB;
+    --bg-alt: #FFFFFF;
+    --text: #0E1116;
+    --text-muted: #5A616B;
+    --text-dim: #8B919A;
+    --border: #E4E7EC;
+    --accent: #4A7C59; /* slightly deeper sage in light mode */
+    --accent-soft: rgba(74, 124, 89, 0.1);
+  }
+}
